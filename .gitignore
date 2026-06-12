@@ -1,0 +1,58 @@
+# Build output
+bin/
+obj/
+artifacts/
+TestResults/
+
+# .NET and MAUI user-specific files
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+launchSettings.json.user
+
+# IDE folders
+.vs/
+.vscode/
+.idea/
+
+# macOS files
+.DS_Store
+._*
+
+# Logs and diagnostic captures
+*.log
+*.binlog
+
+# NuGet
+*.nupkg
+packages/
+
+# Android signing and local configuration
+*.keystore
+*.jks
+key.properties
+local.properties
+
+# Apple signing and provisioning
+*.mobileprovision
+*.provisionprofile
+*.p12
+*.cer
+*.certSigningRequest
+*.xcuserstate
+xcuserdata/
+
+# Firebase/Google configuration files.
+# These are not always secret by themselves, but they identify live projects.
+# Keep them out of a public repo unless you intentionally want to publish them.
+google-services.json
+GoogleService-Info.plist
+firebase-debug.log
+
+# Environment and local secret files
+.env
+.env.*
+appsettings.Development.json
+secrets.json

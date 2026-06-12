@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BalanceIt.ExpenseRecord"
+             Title="Expense Record"
+             BackgroundColor="White">
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="18,18,18,32"
+            Spacing="14"
+            HorizontalOptions="Center"
+            MaximumWidthRequest="700"
+            WidthRequest="{OnIdiom Phone=-1, Desktop=700}">
+
+            <Label Text="Expense Record"
+                   FontAttributes="Bold"
+                   FontSize="28"
+                   HorizontalTextAlignment="Center"
+                   TextColor="Black" />
+            <Label x:Name="statusLabel"
+                   Text="Loading records..."
+                   HorizontalTextAlignment="Center"
+                   TextColor="Gray" />
+
+            <CollectionView x:Name="displayRecord" EmptyView="No expense records yet.">
+                <CollectionView.Header>
+                    <Grid ColumnDefinitions="1.2*, .9*, 1.1*, .9*, 1.2*" BackgroundColor="CornflowerBlue">
+                        <Label Grid.Column="0" Text="Category" FontAttributes="Bold" Padding="6" TextColor="White" />
+                        <Label Grid.Column="1" Text="Amount" FontAttributes="Bold" Padding="6" TextColor="White" />
+                        <Label Grid.Column="2" Text="Date" FontAttributes="Bold" Padding="6" TextColor="White" />
+                        <Label Grid.Column="3" Text="Result" FontAttributes="Bold" Padding="6" TextColor="White" />
+                        <Label Grid.Column="4" Text="Status" FontAttributes="Bold" Padding="6" TextColor="White" />
+                    </Grid>
+                </CollectionView.Header>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="1.2*, .9*, 1.1*, .9*, 1.2*" Padding="0,4">
+                            <Label Grid.Column="0" Text="{Binding category}" Padding="6" TextColor="Black" LineBreakMode="TailTruncation" />
+                            <Label Grid.Column="1" Text="{Binding amount}" Padding="6" TextColor="Black" />
+                            <Label Grid.Column="2" Text="{Binding date}" Padding="6" TextColor="Black" />
+                            <Label Grid.Column="3" Text="{Binding result}" Padding="6" TextColor="Black" />
+                            <Label Grid.Column="4" Text="{Binding budgetStatus}" Padding="6" TextColor="Black" LineBreakMode="WordWrap" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
